@@ -1,0 +1,234 @@
+<mvc:View controllerName="com.piggypay.piggypayment.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+
+    <Page id="page">
+
+
+    <customHeader>
+        <Toolbar>
+            <Image src="com/piggypay/piggypayment/images/alkem.png"/>
+            
+            <Title
+                text="Piggi Payment Dashboard"
+                class="sapUiSmallMarginBegin"/>
+
+            <ToolbarSpacer/>
+
+            
+
+        </Toolbar>
+
+    </customHeader>
+
+        <content>
+
+            <VBox class="sapUiMediumMargin">
+
+                <HBox 
+                    class="sapUiMediumMarginBottom">
+
+                    <GenericTile
+                        header="Total Records"
+                        subheader="Vendor Requests"
+                        press=".onTotalPress"
+                        frameType="OneByHalf"
+                        class="totalTile sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{viewModel>/totalVendors}"
+                                valueColor="Good"/>
+                        </TileContent>
+
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Pending Release"
+                        frameType="OneByHalf"
+                        press=".onPendingPress"
+                        class="pendingTile sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{viewModel>/pendingCount}"
+                                valueColor="Critical"/>
+                        </TileContent>
+
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Completed"
+                        frameType="OneByHalf"
+                        press=".onCompletedPress"
+                        class="releasedTile sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{viewModel>/releasedCount}"
+                                valueColor="Good"/>
+                        </TileContent>
+
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Reprocess"
+                        frameType="OneByHalf"
+                        press=".onReprocessTilePress"
+                        class="reprocessTile sapUiTinyMargin">
+
+                        <TileContent>
+                            <NumericContent
+                                value="{viewModel>/reprocessCount}"
+                                valueColor="Good"/>
+                        </TileContent>
+
+                    </GenericTile>
+
+                </HBox>
+
+
+                <HBox class="btns sapUiSmallMarginBottom" justifyContent="End">
+
+                    <SearchField
+                    id="searchField"
+                    width="95%"
+                    placeholder="Search Vendor..."
+                    liveChange=".onSearch"
+                    class="sapUiSmallMarginEnd"
+                    />
+                   
+                    <Button
+                        id="reprocessBtn"
+                        text="Reprocess"
+                        type="Reject"
+                        icon="sap-icon://refresh"
+                        press=".onReprocess"
+                        class="sapUiSmallMarginEnd"/>
+
+                    <Button
+                        id="releaseBtn"
+                        text="Release"
+                        type="Success"
+                        icon="sap-icon://complete"
+                        press=".onRelease"
+                        />
+
+                </HBox>
+
+    
+
+                <!-- Main Table -->
+                <ScrollContainer
+                horizontal="true"
+                vertical="false"
+                width="100%">
+
+                <Table
+                    id="vendorTable"
+                    mode="MultiSelect"
+                    updateFinished="onUpdateFinished"
+                    selectionChange=".onSelectionChange"
+                    growing="true"
+                    items="{/ZC_PIGGI_PAYMENT}">
+
+                    <columns>
+
+                        <Column width="8rem">
+                            <Text text="Vendor Code"/>
+                        </Column>
+
+                        <Column width="15rem">
+                            <Text text="Vendor Name"/>
+                        </Column>
+
+                        <Column width="10rem">
+                            <Text text="Account Verification Status"/>
+                        </Column>
+
+                         <Column width="8rem">
+                            <Text text="Company Code"/>
+                        </Column>
+
+                        <Column width="10rem">
+                            <Text text="Bank Country"/>
+                        </Column>
+
+                        <Column width="10rem">
+                            <Text text="Bank Key"/>
+                        </Column>
+
+                        <Column width="14rem">
+                            <Text text="Bank Account"/>
+                        </Column>
+
+                        <Column width="10rem">
+                            <Text text="Updated On"/>
+                        </Column>
+
+                        <Column width="10rem">
+                            <Text text="Updated At"/>
+                        </Column>
+
+                        <Column width="10rem">
+                            <Text text="User Name"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text text="{VendorCode}"/>
+
+                                <Text text="{VendorName}"/>
+
+                                <Text text="{
+                                    path: 'PiggyStatus',
+                                    formatter: '.formatter.formatStatus'
+                                }" />
+
+                                <Text text="{CompanyCode}"/>
+
+
+                                <Text text="{BankCountry}"/>
+
+                                <Text text="{BankKey}"/>
+
+                                <Text text="{BankAccount}"/>
+
+                                <Text text="{
+                                    path: 'ChangedOn',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: {
+                                        pattern: 'dd.MM.yyyy'
+                                    }
+                                    }" 
+                                />
+                                <Text text="{
+                                    path: 'ChangedAt',
+                                    formatter: '.formatter.formatTime'
+                                }" />
+
+                                <Text text="{UserName}"/>
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+                </ScrollContainer>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,143 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "com.piggypay.piggypayment",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.28.0",
+      "toolsId": "f2cc87e5-2c0e-434b-bdac-7d2e5b2ff4d7"
+    },
+    "dataSources": {
+      "ZC_PIGGI_PAYMENT_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZC_PIGGI_PAYMENT_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/ZC_PIGGI_PAYMENT_CDS_VAN.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZC_PIGGI_PAYMENT_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZC_PIGGI_PAYMENT_CDS_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "writeService":{
+        "uri": "/sap/opu/odata/sap/ZPIGGI_PAYMENT_SRV/",
+        "type": "OData"
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "zpiggypayment-display": {
+          "semanticObject": "zpiggypayment",
+          "action": "display",
+          "title": "{{zpiggypayment-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.39",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.piggypay.piggypayment.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {"defaultBindingMode": "TwoWay"}
+      },
+      "writeModel": {
+        "dataSource": "writeService"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.piggypay.piggypayment.view",
+        "async": true,
+        "viewPath": "com.piggypay.piggypayment.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMain",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMain"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+          "id": "Main",
+          "name": "Main"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.piggypay.piggypayment.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

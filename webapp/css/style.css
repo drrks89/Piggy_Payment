@@ -1,0 +1,70 @@
+
+.totalTile {
+    background: rgba(67, 29, 171, 0.306) !important;
+    border-radius: 12px;
+    border: 1px solid rgb(120, 171, 193); 
+}
+
+.totalTile * {
+    color: rgb(2, 2, 166) !important;
+}
+
+.pendingTile {
+    background: rgba(240, 75, 46, 0.265) !important;
+    border-radius: 12px;
+    border: 1px solid rgb(214, 89, 89); 
+}
+
+.pendingTile * {
+    color: rgb(128, 12, 30) !important;
+}
+
+.releasedTile {
+    background: rgba(26, 101, 26, 0.575);
+    border-radius: 12px;
+    border: 1px solid rgb(20, 124, 79);    
+}
+
+.releasedTile * {
+    color: white !important
+}
+
+.reprocessTile {
+    background: rgba(248, 243, 115, 0.701) !important;
+    border-radius: 12px;
+    border: 1px solid rgba(241, 238, 51, 0.911);
+}
+
+.reprocessTile * {
+    color: rgb(161, 12, 12) !important;
+}
+.btns{
+    margin-top: -3%;
+}
+/* .completedRow {
+    background: rgba(0, 128, 0, 0.201) !important;
+    opacity: 0.6;
+} */
+/* .sapMListTblHeader{
+    background-color: rgb(200, 210, 220);
+} */
+
+.completedRow {
+    background: rgba(211, 245, 227, 0.15) !important;
+}
+
+.completedRow .sapMListTblCell:first-child {
+    background: #e0e0e0 !important;
+}
+
+.completedRow .sapMCb {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.completedRow .sapMCbBg {
+    background: #d3d3d3 !important;
+    border-color: #b0b0b0 !important;
+}
+
+
